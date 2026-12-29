@@ -3,6 +3,11 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
+  "overrides": {
+    "htmlhint": {
+      "glob": "^14.0.8"
+    }
+  },
   "devDependencies": {
     "htmlhint": "^1.9.2",
     "husky": "^9.1.7"
