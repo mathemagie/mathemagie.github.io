@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,user-scalable=no"
+    />
+    <title>Skyline Golf — Hôtel Mirage</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas
+      id="view"
+      aria-label="Golf sur le toit, vise les vitres de l’hôtel Mirage"
+    ></canvas>
+    <svg
+      style="position: absolute; width: 0; height: 0"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        <symbol id="sound" viewBox="0 0 24 24">
+          <path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor" />
+          <path d="M16 8q4 4 0 8m3-11q7 7 0 14" />
+        </symbol>
+        <symbol id="mute" viewBox="0 0 24 24">
+          <path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor" />
+          <path d="m16 10 5 5m0-5-5 5" />
+        </symbol>
+        <symbol id="restart" viewBox="0 0 24 24">
+          <path d="M4 10a8.2 8.2 0 1 1 1 7M4 4v6h6" />
+        </symbol>
+        <symbol id="help" viewBox="0 0 24 24">
+          <path
+            d="M7.8 8a4.2 4.2 0 1 1 6.7 3.4Q12 13 12 14.5M12 19v.1"
+            stroke-width="2.7"
+          />
+        </symbol>
+        <symbol id="mouse" viewBox="0 0 24 24">
+          <rect x="5" y="2" width="14" height="20" rx="7" />
+          <path d="M12 6v4" />
+        </symbol>
+      </defs>
+    </svg>
+    <header>
+      <div class="logo">
+        <svg viewBox="0 0 58 55">
+          <path
+            fill="currentColor"
+            stroke="none"
+            fill-rule="evenodd"
+            d="M22 4h4l27 10-29 8-5 20h-4L24 7zM14 34C-7 39-2 51 18 51c22 0 36-14 8-17v4c14 2 6 8-8 8S5 40 13 39Z"
+          /></svg
+        >SKYLINE<span>GOLF</span>
+      </div>
+      <div class="board panel">
+        <div><small>SCORE</small><b id="score">00000</b></div>
+        <i></i>
+        <div>
+          <small>BALLES</small
+          ><b><em></em><span id="balls">10</span><sub> / 10</sub></b>
+        </div>
+      </div>
+      <nav>
+        <button id="audio" aria-label="Couper le son" title="Son (M)">
+          <svg><use href="#sound" /></svg>
+        </button>
+        <button id="reset" aria-label="Recommencer" title="Recommencer (R)">
+          <svg><use href="#restart" /></svg>
+        </button>
+        <button id="info" aria-label="Comment jouer" title="Comment jouer">
+          <svg><use href="#help" /></svg>
+        </button>
+      </nav>
+    </header>
+    <div id="reticle"><i></i><i></i></div>
+    <div id="feedback" aria-live="polite"></div>
+    <div class="meter panel">
+      <div><small>PUISSANCE</small><strong id="percent">0 %</strong></div>
+      <div class="track">
+        <div id="fill"></div>
+        <div id="zone"></div>
+        <div id="needle"></div>
+      </div>
+    </div>
+    <div id="hint">
+      <svg><use href="#mouse" /></svg><span id="tip"></span>
+    </div>
+    <dialog>
+      <button id="close" aria-label="Fermer">×</button
+      ><small>SKYLINE GOLF</small>
+      <h1></h1>
+      <section></section>
+      <button id="action"></button>
+    </dialog>
+    <script src="game.js"></script>
+  </body>
+</html>
